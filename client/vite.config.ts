@@ -8,6 +8,12 @@ export default defineConfig({
   resolve: {
     alias: {
       hooks: path.resolve(__dirname, 'src/hooks/index.ts'),
+      realtime: path.resolve(__dirname, 'src/realtime/index.ts'),
+      components: path.resolve(__dirname, 'src/components/index.ts'),
+      pages: path.resolve(__dirname, 'src/pages/index.ts'),
+      shared: path.resolve(__dirname, '../src/shared/index.ts'),
+      contexts: path.resolve(__dirname, 'src/contexts/index.ts'),
+      hocs: path.resolve(__dirname, 'src/hocs/index.ts'),
     },
   },
 });

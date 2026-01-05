@@ -10,7 +10,13 @@
 
     "baseUrl": "./",
     "paths": {
-      "hooks": ["src/hooks/index.ts"]
+      "hooks": ["src/hooks/index.ts"],
+      "realtime": ["src/realtime/index.ts"],
+      "components": ["src/components/index.ts"],
+      "pages": ["src/pages/index.ts"],
+      "shared": ["../shared/index.ts"],
+      "contexts": ["src/contexts/index.ts"],
+      "hocs": ["src/hocs/index.ts"]
     },
 
     /* Bundler mode */

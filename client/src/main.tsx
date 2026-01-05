@@ -1,10 +1,19 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { IntlProvider } from 'react-intl';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import { messages } from './i18n/messages/index.ts';
+
+const locale = 'en';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <IntlProvider
+      locale={locale}
+      messages={messages[locale]}
+      defaultLocale="en"
+    >
+      <App />
+    </IntlProvider>
+  </StrictMode>
+);

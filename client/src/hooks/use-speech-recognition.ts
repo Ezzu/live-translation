@@ -1,9 +1,13 @@
-import { useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
-export function useSpeechRecognition() {
+export function useSpeechRecognition({
+  onAdd,
+}: {
+  onAdd: (message: string) => void;
+}) {
   const recognitionRef = useRef<SpeechRecognition | null>(null);
 
-  const start = () => {
+  const start = useCallback(() => {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -14,7 +18,7 @@ export function useSpeechRecognition() {
 
     // If there's an existing recognition instance, stop it first
     if (recognitionRef.current) {
-      stop();
+      recognitionRef.current.stop();
     }
 
     const recognition = new SpeechRecognition();
@@ -24,7 +28,8 @@ export function useSpeechRecognition() {
 
     recognition.onresult = (event: SpeechRecognitionEvent) => {
       const transcript = event.results[event.results.length - 1][0].transcript;
-      console.log('Recognized Speech:', transcript);
+
+      onAdd(transcript);
     };
 
     recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
@@ -33,13 +38,13 @@ export function useSpeechRecognition() {
 
     recognition.start();
     recognitionRef.current = recognition;
-  };
+  }, [onAdd]);
 
-  const stop = () => {
+  const stop = useCallback(() => {
     if (recognitionRef.current) {
       recognitionRef.current.stop();
     }
-  };
+  }, []);
 
   return { start, stop };
 }

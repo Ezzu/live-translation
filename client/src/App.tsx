@@ -1,18 +1,12 @@
-import { useState } from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/vite.svg';
-import './App.css';
-import { useSpeechRecognition } from 'hooks';
+import { TranslationPage } from 'pages';
+import { TranslationProvider } from 'contexts';
 
-function App() {
-  const { start, stop } = useSpeechRecognition();
-
+const App = () => {
   return (
-    <>
-      <button onClick={start}>Start Recognition</button>
-      <button onClick={stop}>Stop Recognition</button>
-    </>
+    <TranslationProvider>
+      <TranslationPage />
+    </TranslationProvider>
   );
-}
+};
 
 export default App;
