@@ -534,6 +534,7 @@ live-translation/
 - [ ] CI/CD pipeline to run the `eslint` `prettier` and `tests` for frontend and backend
 - [ ] Standardize on the webhook `events`
 - [ ] Add `Wingston` logger to the express project
+- [ ] Make code productionr ready and deploy to cloud platform (Heroku, Vercel, AWS)
 
 ## Troubleshooting
 
