@@ -1,0 +1,19 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2022",
+    "types": [],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": "./",
+    "paths": {
+      "utils": ["src/utils/index.ts"],
+      "externals": ["src/externals/index.ts"],
+      "realtime": ["src/realtime/index.ts"],
+      "shared": ["shared/index.ts"],
+      "services": ["src/services/index.ts"]
+    }
+  }
+}
