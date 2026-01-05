@@ -23,7 +23,10 @@ export class TranslationService {
         );
       }
 
-      const translated = this.aiService.translate(sentence, targetLanguage);
+      const translated = await this.aiService.translate(
+        sentence,
+        targetLanguage
+      );
 
       if (!translated || typeof translated !== 'string') {
         throw new TranslationError(
