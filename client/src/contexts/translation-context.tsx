@@ -13,7 +13,7 @@ interface TranslationContextType {
   stopRecording: () => void;
 }
 
-type TranslationValidationErrorType = {
+type TranslationErrorType = {
   message: string;
   field?: string;
 };
@@ -39,15 +39,13 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
       setResults((prevResults) => [...prevResults, response]);
     });
 
-    socket.on(
-      'translate:text:error',
-      (error: TranslationValidationErrorType) => {
-        toast.error(error.message);
-      }
-    );
+    socket.on('translate:text:error', (error: TranslationErrorType) => {
+      toast.error(error.message);
+    });
 
     return () => {
       socket.off('translate:text:response');
+      socket.off('translate:text:error');
     };
   }, []);
 

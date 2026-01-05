@@ -14,12 +14,4 @@ export class ValidationError extends AppError {
     this.field = field;
     Object.setPrototypeOf(this, ValidationError.prototype);
   }
-
-  toJson() {
-    return {
-      ...super.toJson(),
-      code: this.statusCode,
-      field: this.field,
-    };
-  }
 }

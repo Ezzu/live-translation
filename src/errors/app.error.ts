@@ -8,12 +8,4 @@ export class AppError extends Error {
     this.timestamp = new Date();
     Object.setPrototypeOf(this, AppError.prototype);
   }
-
-  toJson() {
-    return {
-      message: this.message,
-      statusCode: this.statusCode,
-      timestamp: this.timestamp.toISOString(),
-    };
-  }
 }

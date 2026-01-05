@@ -2,7 +2,7 @@ import { Socket } from 'socket.io';
 import { TranslateTextRequest, TranslateTextResponse } from 'shared';
 import { TranslationService } from 'services';
 import { FakeAiService } from 'externals';
-import { ValidationError } from 'errors';
+import { TranslationError, ValidationError } from 'errors';
 
 const translationService = new TranslationService(new FakeAiService());
 
@@ -32,6 +32,14 @@ export function registerSocketHandlers(socket: Socket) {
         socket.emit('translate:text:error', {
           message: error.message,
           field: error.field,
+        });
+      } else if (error instanceof TranslationError) {
+        socket.emit('translate:text:error', {
+          message: error.message,
+        });
+      } else {
+        socket.emit('translate:text:error', {
+          message: 'An unexpected error occurred during translation.',
         });
       }
     }
