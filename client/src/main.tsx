@@ -1,4 +1,5 @@
 import { IntlProvider } from 'react-intl';
+import { Toaster } from 'react-hot-toast';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
       defaultLocale="en"
     >
       <App />
+      <Toaster />
     </IntlProvider>
   </StrictMode>
 );

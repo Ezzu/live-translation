@@ -1,3 +1,4 @@
+import toast from 'react-hot-toast';
 import { useSpeechRecognition } from 'hooks';
 import { createContext, useEffect, useState, type ReactNode } from 'react';
 import { socket } from 'realtime';
@@ -11,6 +12,11 @@ interface TranslationContextType {
   startRecording: () => void;
   stopRecording: () => void;
 }
+
+type TranslationValidationErrorType = {
+  message: string;
+  field?: string;
+};
 
 const TranslationContext = createContext<TranslationContextType | undefined>(
   undefined
@@ -32,6 +38,13 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
     socket.on('translate:text:response', (response) => {
       setResults((prevResults) => [...prevResults, response]);
     });
+
+    socket.on(
+      'translate:text:error',
+      (error: TranslationValidationErrorType) => {
+        toast.error(error.message);
+      }
+    );
 
     return () => {
       socket.off('translate:text:response');
