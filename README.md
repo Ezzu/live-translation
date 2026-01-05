@@ -530,11 +530,12 @@ live-translation/
 - [ ] Implement real AI translation API integration (OpenAI, Google Translate)
 - [ ] Add translation history persistence
 - [ ] Implement user authentication
+- [ ] Implement caching for repeated translations
 - [ ] Dockerize of backend and frontend services
 - [ ] CI/CD pipeline to run the `eslint` `prettier` and `tests` for frontend and backend
 - [ ] Standardize on the webhook `events`
 - [ ] Add `Wingston` logger to the express project
-- [ ] Make code productionr ready and deploy to cloud platform (Heroku, Vercel, AWS)
+- [ ] Make code production ready and deploy to cloud platform (Heroku, Vercel, AWS)
 
 ## Troubleshooting
 
