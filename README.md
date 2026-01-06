@@ -531,6 +531,7 @@ live-translation/
 - [ ] Add translation history persistence
 - [ ] Implement user authentication
 - [ ] Implement caching for repeated translations
+- [ ] Add SonarJs or any other linter for backend code quality and a precommit hook
 - [ ] Dockerize of backend and frontend services
 - [ ] CI/CD pipeline to run the `eslint` `prettier` and `tests` for frontend and backend
 - [ ] Standardize on the webhook `events`
